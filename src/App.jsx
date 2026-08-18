@@ -227,14 +227,13 @@ function App() {
     }
   }, []);
 
+  const VIEW_ONLY_BASE_URL = 'https://lmao04jul2024-ai.github.io/QRwithSocialLinksViewOnly/';
+
   const handleGenerateQR = () => {
     if (validateForm()) {
-      // Create a temporary ID if it doesn't have one yet
-      const tempId = contact.id || Date.now().toString();
-      const contactToSave = { ...contact, id: tempId };
-      
-      // Generate a URL pointing directly to this app instance and contact id
-      const targetUrl = `${window.location.origin}${window.location.pathname}?view=${tempId}`;
+      // Encode the current contact info directly into the URL query parameters
+      const contactDataEncoded = encodeURIComponent(JSON.stringify(contact));
+      const targetUrl = `${VIEW_ONLY_BASE_URL}?data=${contactDataEncoded}`;
       setQrData(targetUrl);
     }
   };
@@ -267,8 +266,9 @@ function App() {
       setContact(prev => ({ ...prev, id: savedId }));
       setContactsList(StorageService.getContacts());
       
-      // Generate URL QR code for the saved contact
-      const targetUrl = `${window.location.origin}${window.location.pathname}?view=${savedId}`;
+      // Generate QR code pointing to your view-only app URL with the contact data
+      const contactDataEncoded = encodeURIComponent(JSON.stringify({ ...contact, id: savedId }));
+      const targetUrl = `${VIEW_ONLY_BASE_URL}?data=${contactDataEncoded}`;
       setQrData(targetUrl);
       
       setToast({ show: true, message: 'Contact saved!' });
