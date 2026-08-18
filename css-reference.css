@@ -1,0 +1,262 @@
+/* ========================================
+   QRwithSocialLinks - CSS Reference
+   ========================================
+   Based on Material 3 (Material You) design system
+   Using Tailwind CSS with custom color palette
+   ======================================== */
+
+/* ========================================
+   1. COLOR PALETTE - Material 3 Theme
+   ======================================== */
+:root {
+  /* Primary Colors */
+  --primary: #3525cd;
+  --primary-container: #4f46e5;
+  --on-primary: #ffffff;
+  --primary-fixed: #e2dfff;
+  --primary-fixed-dim: #c3c0ff;
+  
+  /* Secondary Colors */
+  --secondary: #5c5f61;
+  --on-secondary: #ffffff;
+  --secondary-fixed: #e0e3e5;
+  --secondary-fixed-dim: #c4c7c9;
+  --secondary-container: #e0e3e5;
+  
+  /* Background & Surface */
+  --background: #faf8ff;
+  --surface: #faf8ff;
+  --surface-bright: #faf8ff;
+  --surface-dim: #d2d9f4;
+  --surface-variant: #dae2fd;
+  --surface-container: #eaedff;
+  --surface-container-high: #e2e7ff;
+  --surface-container-low: #f2f3ff;
+  --surface-container-highest: #dae2fd;
+  --surface-container-lowest: #ffffff;
+  
+  /* Tertiary Colors */
+  --tertiary: #004d70;
+  --tertiary-container: #006693;
+  --on-tertiary: #ffffff;
+  --tertiary-fixed: #c9e6ff;
+  --tertiary-fixed-dim: #89ceff;
+  
+  /* Inverse Colors */
+  --inverse-primary: #c3c0ff;
+  --inverse-surface: #283044;
+  --inverse-on-surface: #eef0ff;
+  
+  /* Error Colors */
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error: #ffffff;
+  
+  /* Fixed Colors */
+  --on-primary-fixed: #0f0069;
+  --on-primary-fixed-variant: #3323cc;
+  --on-secondary-fixed: #191c1e;
+  --on-secondary-fixed-variant: #444749;
+  --on-surface: #131b2e;
+  --on-surface-variant: #464555;
+  --on-tertiary-fixed: #001e2f;
+  --on-tertiary-fixed-variant: #004c6e;
+  --on-tertiary-container: #b8e0ff;
+  --on-primary-container: #dad7ff;
+  --on-secondary-container: #626567;
+  --on-error-container: #93000a;
+  
+  /* Outline Colors */
+  --outline: #777587;
+  --outline-variant: #c7c4d8;
+  --surface-tint: #4d44e3;
+}
+
+/* ========================================
+   2. CUSTOM CLASSES
+   ======================================== */
+
+/* Glassmorphic Panel Effect */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Input Glow Effect on Focus */
+.input-glow:focus {
+  box-shadow: 0 0 0 4px rgba(53, 37, 205, 0.2);
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* Button Hover & Active States */
+.btn-hover {
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-hover:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+}
+
+.btn-hover:active {
+  transform: scale(0.95);
+}
+
+/* ========================================
+   3. UTILITY CLASSES - Background Colors
+   ======================================== */
+
+/* Background Colors */
+.bg-background { background-color: var(--background); }
+.bg-surface { background-color: var(--surface); }
+.bg-surface-bright { background-color: var(--surface-bright); }
+.bg-surface-variant { background-color: var(--surface-variant); }
+.bg-surface-container { background-color: var(--surface-container); }
+.bg-surface-container-high { background-color: var(--surface-container-high); }
+
+/* Text Colors */
+.text-on-background { color: var(--on-background); }
+.text-on-surface { color: var(--on-surface); }
+.text-on-secondary { color: var(--on-secondary); }
+.text-primary { color: var(--primary); }
+.text-secondary { color: var(--secondary); }
+.text-tertiary { color: var(--tertiary); }
+
+/* Border Colors */
+.border-outline-variant { border-color: var(--outline-variant); }
+.border-surface-variant { border-color: var(--surface-variant); }  /* Border Colors */
+  .border-outline-variant { border-color: var(--outline-variant); }
+  .border-surface-variant { border-color: var(--surface-variant); }
+}
+
+/* ========================================
+   4. TYPOGRAPHY - Font Sizes & Line Heights
+   ======================================== */
+:root {
+  --fs-display: 48px;
+  --fs-headline-lg: 32px;
+  --fs-headline-lg-mobile: 28px;
+  --fs-headline-md: 24px;
+  --fs-body-lg: 18px;
+  --fs-body-md: 16px;
+  --fs-label-md: 14px;
+  --fs-label-sm: 12px;
+
+  --font-display: 48px 1.1 -0.02em 800;
+  --font-headline-lg: 32px 1.2 -0.01em 700;
+  --font-headline-lg-mobile: 28px 1.2 700;
+  --font-headline-md: 24px 1.3 600;
+  --font-body-lg: 18px 1.6 400;
+  --font-body-md: 16px 1.6 400;
+  --font-label-md: 14px 1.4 500 0.01em;
+  --font-label-sm: 12px 1.4 500;
+}
+
+/* ========================================
+   5. SPACING UTILITIES
+   ======================================== */
+:root {
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2.5rem;
+  --spacing-xl: 4rem;
+  --spacing-base: 4px;
+  --spacing-gutter: 24px;
+  --spacing-container-max: 1280px;
+}
+
+/* ========================================
+   6. BORDER RADIUS
+   ======================================== */
+:root {
+  --border-radius-default: 0.25rem;
+  --border-radius-lg: 0.5rem;
+  --border-radius-xl: 0.75rem;
+  --border-radius-full: 9999px;
+}
+
+/* ========================================
+   7. MATERIAL SYMBOLS ICONS
+   ======================================== */
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: 100;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: normal;
+}
+
+/* ========================================
+   8. RESPONSIVE UTILITIES - Desktop
+   ======================================== */
+.md\:p-lg { padding: var(--spacing-lg); }
+.md\:p-sm { padding: var(--spacing-sm); }
+.md\:pb-lg { padding-bottom: var(--spacing-lg); }
+.md\:hidden { display: none; }
+.md\:flex { display: flex; }
+.md\:block { display: block; }
+
+/* ========================================
+   9. LAYOUT UTILITIES - Flex & Grid
+   ======================================== */
+.flex-col { display: flex; flex-direction: column; }
+.gap-xs { gap: var(--spacing-xs); }
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.gap-lg { gap: var(--spacing-lg); }
+
+/* Alignment */
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+
+/* ========================================
+   10. POSITIONING & LAYERING
+   ======================================== */
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.z-50 { z-index: 50; }
+
+/* ========================================
+   11. TRANSITION & ANIMATION
+   ======================================== */
+.transition-all { transition: all 0.2s ease-in-out; }
+.transition-transform { transition: transform 0.2s ease-in-out; }
+.duration-200 { transition-duration: 200ms; }
+
+/* ========================================
+   12. SHADOWS
+   ======================================== */
+.shadow-md {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   13. ROUNDNESS
+   ======================================== */
+.rounded-lg { border-radius: var(--border-radius-lg); }
+.rounded-full { border-radius: var(--border-radius-full); }
+.rounded-xl { border-radius: var(--border-radius-xl); }
+
+/* ========================================
+   14. DARK MODE SUPPORT
+   ======================================== */
+.dark {
+  --on-surface: #eef0ff;
+  --on-secondary-fixed-dim: #c4c7c9;
+}
+
+.dark .text-secondary { color: var(--secondary-fixed-dim); }
+.dark .bg-surface { background-color: var(--inverse-surface); }
+
+/* ========================================
+   END OF CSS REFERENCE
+   ======================================== */

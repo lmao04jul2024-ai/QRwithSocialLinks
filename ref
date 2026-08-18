@@ -1,0 +1,220 @@
+web application/stitch/projects/9187544383365006023/screens/1447d406b6534caa94435a545a238639
+import React, { useState } from 'react';
+import QRCode from 'qrcode.react'; // You'll need to install 'qrcode.react'
+
+const QRwithSocialLinksApp = () => {
+  const [activeTab, setActiveTab] = useState('generate');
+  const [formData, setFormData] = useState({
+    fullName: 'John Doe',
+    jobTitle: 'Product Designer',
+    company: 'Company Name',
+    email: 'email@example.com',
+    phone: '+1 234 567 890',
+    instagram: 'instagram.com/username',
+    facebook: 'facebook.com/username',
+    whatsapp: 'whatsapp:+1234567890',
+    twitter: 'twitter.com/username',
+    linkedIn: 'linkedin.com/in/username',
+    portfolio: 'yourwebsite.com'
+  });
+
+  const [qrValue, setQrValue] = useState('');
+  const [showPreview, setShowPreview] = useState(false);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const generateVCard = () => {
+    // Basic vCard 3.0 format
+    const vCard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      `FN:${formData.fullName}`,
+      `ORG:${formData.company}`,
+      `TITLE:${formData.jobTitle}`,
+      `TEL;TYPE=CELL:${formData.phone}`,
+      `EMAIL:${formData.email}`,
+      `URL:${formData.portfolio}`,
+      // Adding social links as custom fields or notes for basic readers
+      `NOTE:Social Links - IG: ${formData.instagram}, FB: ${formData.facebook}, WA: ${formData.whatsapp}, X: ${formData.twitter}, LI: ${formData.linkedIn}` ,
+      'END:VCARD'
+    ].join('\n');
+    
+    return vCard;
+  };
+
+  const handleSaveAndGenerate = () => {
+    const vCardString = generateVCard();
+    setQrValue(vCardString);
+    alert('QR Code Generated with vCard data!');
+  };
+
+  const handlePreviewQR = () => {
+    const vCardString = generateVCard();
+    setQrValue(vCardString);
+    setShowPreview(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-surface flex flex-col items-center p-md font-sans">
+      {/* App Header */}
+      <header className="w-full max-w-[600px] flex justify-between items-center py-sm mb-lg">
+        <h1 className="text-primary text-headline-md font-extrabold tracking-tight">QRwithSocialLinks</h1>
+        <button className="text-secondary p-xs rounded-full hover:bg-surface-container-low transition-colors">
+          <span className="material-symbols-outlined">settings</span>
+        </button>
+      </header>
+
+      {/* Main Container */}
+      <main className="w-full max-w-[600px] bg-white rounded-[24px] shadow-sm border border-surface-container overflow-hidden mb-xl">
+        {/* Navigation Tabs */}
+        <div className="flex p-sm bg-surface-container-low mx-md mt-md rounded-xl">
+          <button 
+            onClick={() => setActiveTab('generate')}
+            className={`flex-1 py-sm px-lg rounded-lg text-label-md font-bold transition-all ${activeTab === 'generate' ? 'bg-primary text-white shadow-md' : 'text-secondary hover:bg-surface-container'}`}
+          >
+            Generate
+          </button>
+          <button 
+            onClick={() => setActiveTab('read')}
+            className={`flex-1 py-sm px-lg rounded-lg text-label-md font-bold transition-all ${activeTab === 'read' ? 'bg-primary text-white shadow-md' : 'text-secondary hover:bg-surface-container'}`}
+          >
+            Read/Preview
+          </button>
+        </div>
+
+        {activeTab === 'generate' ? (
+          /* Generator Form */
+          <div className="p-md space-y-lg">
+            <section>
+              <h2 className="text-primary text-label-md font-bold uppercase tracking-wider mb-md">vCard Details</h2>
+              <div className="space-y-sm">
+                <InputGroup label="Full Name" icon="person" name="fullName" value={formData.fullName} onChange={handleInputChange} />
+                <InputGroup label="Job Title" icon="work" name="jobTitle" value={formData.jobTitle} onChange={handleInputChange} />
+                <InputGroup label="Company" icon="business" name="company" value={formData.company} onChange={handleInputChange} />
+                <InputGroup label="Email Address" icon="mail" name="email" value={formData.email} onChange={handleInputChange} />
+                <InputGroup label="Phone Number" icon="call" name="phone" value={formData.phone} onChange={handleInputChange} />
+              </div>
+            </section>
+
+            <section>
+              <h2 className="text-primary text-label-md font-bold uppercase tracking-wider mb-md">Social Links</h2>
+              <div className="space-y-sm">
+                <InputGroup label="Instagram" icon="alternate_email" name="instagram" value={formData.instagram} onChange={handleInputChange} />
+                <InputGroup label="Facebook" icon="facebook" name="facebook" value={formData.facebook} onChange={handleInputChange} />
+                <InputGroup label="WhatsApp" icon="chat_bubble" name="whatsapp" value={formData.whatsapp} onChange={handleInputChange} />
+                <InputGroup label="Twitter/X" icon="close" name="twitter" value={formData.twitter} onChange={handleInputChange} />
+                <InputGroup label="LinkedIn" icon="work" name="linkedIn" value={formData.linkedIn} onChange={handleInputChange} />
+                <InputGroup label="Portfolio" icon="language" name="portfolio" value={formData.portfolio} onChange={handleInputChange} />
+              </div>
+            </section>
+
+            <div className="flex gap-md pt-md">
+              <button 
+                onClick={handleSaveAndGenerate}
+                className="flex-1 bg-primary text-white py-md px-lg rounded-xl font-bold flex items-center justify-center gap-sm hover:brightness-110 active:scale-[0.98] transition-all"
+              >
+                <span className="material-symbols-outlined">save</span>
+                Save & Generate
+              </button>
+              <button 
+                onClick={handlePreviewQR}
+                className="flex-1 border-2 border-primary text-primary py-md px-lg rounded-xl font-bold flex items-center justify-center gap-sm hover:bg-primary/5 active:scale-[0.98] transition-all"
+              >
+                <span className="material-symbols-outlined">visibility</span>
+                Preview QR
+              </button>
+            </div>
+          </div>
+        ) : (
+          /* Profile Preview Card */
+          <div className="relative">
+             <div className="h-32 bg-primary/10 w-full" />
+             <div className="px-md pb-xl flex flex-col items-center">
+                <div className="w-24 h-24 bg-surface-container rounded-full border-4 border-white -mt-12 mb-md flex items-center justify-center text-secondary">
+                   <span className="material-symbols-outlined text-display-lg">account_circle</span>
+                </div>
+                <h2 className="text-headline-md font-bold text-secondary-900">{formData.fullName}</h2>
+                <p className="text-secondary font-medium">{formData.jobTitle}</p>
+                <p className="text-secondary/60 text-label-sm uppercase tracking-widest mb-lg">{formData.company}</p>
+
+                <div className="w-full grid grid-cols-2 gap-md mb-xl">
+                  <ProfileLink icon="mail" label={formData.email} />
+                  <ProfileLink icon="call" label={formData.phone} />
+                  <ProfileLink icon="camera_alt" label="Instagram" />
+                  <ProfileLink icon="facebook" label="Facebook" />
+                  <ProfileLink icon="chat_bubble" label="WhatsApp" />
+                  <ProfileLink icon="alternate_email" label="Twitter/X" />
+                  <ProfileLink icon="work" label="LinkedIn" />
+                  <ProfileLink icon="public" label="Portfolio" />
+                </div>
+
+                <button className="flex items-center gap-sm text-primary font-bold hover:underline">
+                  <span className="material-symbols-outlined">person_add</span>
+                  Add to Contacts
+                </button>
+             </div>
+          </div>
+        )}
+      </main>
+
+      {/* QR Code Modal Overlay */}
+      {showPreview && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-md">
+          <div className="bg-white p-xl rounded-[32px] flex flex-col items-center max-w-sm w-full animate-in zoom-in-95 duration-300">
+            <h3 className="text-headline-sm font-bold text-secondary mb-lg">Scan Profile</h3>
+            <div className="p-md border-8 border-primary/5 rounded-2xl mb-xl">
+              <QRCode value={qrValue} size={200} level="H" includeMargin={true} />
+            </div>
+            <p className="text-secondary/70 text-center text-body-sm mb-lg">
+              Scan this code to save my contact details and view my social profiles.
+            </p>
+            <button 
+              onClick={() => setShowPreview(false)}
+              className="w-full bg-surface-container-highest text-secondary font-bold py-md rounded-xl hover:bg-surface-container-high transition-colors"
+            >
+              Close Preview
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Footer */}
+      <footer className="text-center py-lg">
+        <p className="text-secondary/40 text-label-sm uppercase tracking-widest mb-sm">Generate QR codes for your digital profile</p>
+        <div className="flex justify-center gap-md text-secondary/60 text-label-sm font-medium">
+          <button className="hover:text-primary transition-colors">Terms</button>
+          <button className="hover:text-primary transition-colors">Privacy</button>
+          <button className="hover:text-primary transition-colors">Support</button>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+const InputGroup = ({ label, icon, name, value, onChange }) => (
+  <div className="flex flex-col gap-xs">
+    <label className="text-label-sm font-bold text-secondary-700 ml-xs">{label}</label>
+    <div className="relative">
+      <span className="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-secondary/40">{icon}</span>
+      <input 
+        name={name}
+        value={value}
+        onChange={onChange}
+        className="w-full bg-surface-container-low border border-surface-container rounded-xl py-md pl-[48px] pr-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+        placeholder={`Enter ${label}`}
+      />
+    </div>
+  </div>
+);
+
+const ProfileLink = ({ icon, label }) => (
+  <div className="flex flex-col items-center justify-center p-md bg-white border border-surface-container-low rounded-2xl shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+    <span className="material-symbols-outlined text-primary mb-xs group-hover:scale-110 transition-transform">{icon}</span>
+    <span className="text-label-xs font-bold text-secondary text-center truncate w-full">{label}</span>
+  </div>
+);
+
+export default QRwithSocialLinksApp;

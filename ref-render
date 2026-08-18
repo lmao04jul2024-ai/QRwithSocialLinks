@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QRwithSocialLinks - Digital Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c7c4d8",
+                        "surface-bright": "#faf8ff",
+                        "surface-dim": "#d2d9f4",
+                        "tertiary-container": "#006693",
+                        "on-secondary-fixed-variant": "#444749",
+                        "on-error": "#ffffff",
+                        "on-surface": "#131b2e",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-tertiary-container": "#b8e0ff",
+                        "surface-container-highest": "#dae2fd",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#faf8ff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#5c5f61",
+                        "inverse-primary": "#c3c0ff",
+                        "primary": "#3525cd",
+                        "tertiary": "#004d70",
+                        "on-background": "#131b2e",
+                        "primary-fixed": "#e2dfff",
+                        "on-error-container": "#93000a",
+                        "background": "#faf8ff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#dad7ff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-container": "#eaedff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "on-primary-fixed": "#0f0069",
+                        "on-tertiary-fixed": "#001e2f",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "surface-tint": "#4d44e3",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "primary-container": "#4f46e5",
+                        "secondary-fixed": "#e0e3e5",
+                        "surface-variant": "#dae2fd",
+                        "on-secondary-container": "#626567",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "on-surface-variant": "#464555",
+                        "inverse-surface": "#283044",
+                        "secondary-container": "#e0e3e5",
+                        "outline": "#777587",
+                        "on-secondary-fixed": "#191c1e",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-on-surface": "#eef0ff",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "xs": "0.5rem",
+                        "container-max": "1280px",
+                        "lg": "2.5rem",
+                        "xl": "4rem",
+                        "md": "1.5rem",
+                        "sm": "1rem",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+        }
+        .btn-primary {
+            background-color: theme('colors.primary-container');
+            color: theme('colors.on-primary-container');
+            transition: all 200ms ease-in-out;
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.2);
+        }
+        .social-btn {
+            transition: all 200ms ease-in-out;
+            border: 1px solid theme('colors.outline-variant');
+        }
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-color: theme('colors.primary');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased pt-20 pb-24 md:pt-24 md:pb-8 relative overflow-x-hidden">
+<!-- Ambient Background Element -->
+<div class="fixed inset-0 z-[-1] pointer-events-none opacity-40 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-surface-container-high via-background to-background"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-md py-xs bg-surface/70 dark:bg-inverse-surface/70 backdrop-blur-xl border-b border-white/10 shadow-md">
+<div class="font-display text-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">
+            QRwithSocialLinks
+        </div>
+<div class="flex items-center gap-sm text-primary dark:text-inverse-primary">
+<button class="p-xs hover:scale-105 transition-transform duration-200 active:scale-95 transition-all flex items-center justify-center rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">qr_code_2</span>
+</button>
+<button class="p-xs hover:scale-105 transition-transform duration-200 active:scale-95 transition-all flex items-center justify-center rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-start w-full px-sm md:px-gutter max-w-container-max mx-auto mt-xl relative z-10">
+<!-- Profile Card -->
+<article class="glass-card rounded-xl w-full max-w-[500px] overflow-hidden flex flex-col relative">
+<!-- Cover / Header Banner -->
+<div class="h-32 w-full bg-gradient-to-r from-surface-container-high to-surface-variant relative">
+<div class="absolute -bottom-12 left-1/2 -translate-x-1/2">
+<div class="w-24 h-24 rounded-full bg-surface-container-lowest border-4 border-surface-container-lowest shadow-sm flex items-center justify-center overflow-hidden">
+<img alt="Profile Avatar" class="w-full h-full object-cover" data-alt="A minimalist and professional 3D rendered avatar placeholder, high quality, soft studio lighting, light mode aesthetic, clean neutral background, centered composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH_FJyHpbiNvENrzCG0MSpEErWjLx6HdlyZtmql9qDsw0SU200mLTHkWA2jPtF4LRJRuM-kU_mwnkCvF_LBVeE7-S1vgVWGjq9ooRj0a4QanI9-zBI2CP23TDkUcMjv06K3JVpwE71sLZ0AKxHlwI7JukLzmKAXFO5CTQycvrh-OAULH9z3LS2IB49y0N618fgRDBlDSK0EFZFdeKD8Sl0BA0j5HlxSeD3W0k6RCmHv6YXTZR2tiMM"/>
+</div>
+</div>
+</div>
+<!-- Profile Info -->
+<div class="pt-16 pb-8 px-lg text-center flex flex-col items-center">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">John Doe</h1>
+<p class="font-body-md text-body-md text-secondary font-medium">Product Designer</p>
+<p class="font-label-sm text-label-sm text-outline mt-1 uppercase tracking-wider">Company Name</p>
+</div>
+<!-- Contact Grid -->
+<div class="px-lg pb-md">
+<div class="bg-surface-container-lowest/50 rounded-lg p-sm flex flex-col gap-sm border border-white/40">
+<a class="flex items-center gap-md text-on-surface hover:text-primary transition-colors group p-xs rounded-md hover:bg-surface-container-low" href="mailto:email@example.com">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</div>
+<span class="font-body-md text-body-md flex-1">email@example.com</span>
+<span class="material-symbols-outlined text-[16px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</a>
+<div class="h-px bg-outline-variant/30 w-full"></div>
+<a class="flex items-center gap-md text-on-surface hover:text-primary transition-colors group p-xs rounded-md hover:bg-surface-container-low" href="tel:+1234567890">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</div>
+<span class="font-body-md text-body-md flex-1">+1 234 567 890</span>
+<span class="material-symbols-outlined text-[16px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Social Links Grid -->
+<div class="px-lg pb-lg grid grid-cols-2 gap-sm">
+<a class="social-btn bg-surface-container-lowest rounded-lg p-sm flex flex-col items-center justify-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-primary text-[28px] group-hover:scale-110 transition-transform">photo_camera</span>
+<span class="font-label-md text-label-md text-on-surface">Instagram</span>
+</a>
+<a class="social-btn bg-surface-container-lowest rounded-lg p-sm flex flex-col items-center justify-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-primary text-[28px] group-hover:scale-110 transition-transform">alternate_email</span>
+<span class="font-label-md text-label-md text-on-surface">Twitter/X</span>
+</a>
+<a class="social-btn bg-surface-container-lowest rounded-lg p-sm flex flex-col items-center justify-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-primary text-[28px] group-hover:scale-110 transition-transform">work</span>
+<span class="font-label-md text-label-md text-on-surface">LinkedIn</span>
+</a>
+<a class="social-btn bg-surface-container-lowest rounded-lg p-sm flex flex-col items-center justify-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-primary text-[28px] group-hover:scale-110 transition-transform">language</span>
+<span class="font-label-md text-label-md text-on-surface">Portfolio</span>
+</a>
+</div>
+<!-- Call to Action -->
+<div class="px-lg pb-lg mt-auto">
+<button class="btn-primary w-full rounded-full py-md px-lg font-label-md text-label-md flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_add</span>
+                    Add to Contacts
+                </button>
+</div>
+<!-- Subtle Bottom Highlight -->
+<div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-container/30 to-transparent"></div>
+</article>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-sm py-xs pb-safe bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-lg border-t border-white/10 shadow-lg rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim px-lg py-xs hover:bg-secondary-container/50 scale-105 active:scale-95 transition-all duration-200 rounded-xl">
+<span class="material-symbols-outlined mb-1">add_box</span>
+<span class="font-label-sm text-label-sm">Generate</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-lg py-xs scale-105 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+<span class="font-label-sm text-label-sm">Read</span>
+</button>
+</nav>
+<!-- Footer -->
+<footer class="w-full max-w-[500px] mx-auto py-lg text-center mt-auto bg-transparent pb-24 md:pb-8">
+<div class="font-display text-primary mb-sm text-xl font-bold opacity-80">QRwithSocialLinks</div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-secondary-fixed-dim mb-md">
+            GENERATE QR CODES FOR YOUR DIGITAL PROFILE
+        </div>
+<div class="flex justify-center gap-md font-label-sm text-label-sm uppercase tracking-widest">
+<a class="text-secondary hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Terms</a>
+<a class="text-secondary hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Privacy</a>
+<a class="text-secondary hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Support</a>
+</div>
+</footer>
+</body></html>
